@@ -1,0 +1,19 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "RetroFox Apparel",
+    "theme_version": "1.0.0",
+    "theme_author": "LibertyStack Solutions",
+    "theme_documentation_url": "https://retrofoxapparel.com",
+    "theme_support_url": "https://retrofoxapparel.com"
+  },
+  {
+    "name": "Theme settings",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "RetroFox Apparel custom Shopify theme. Products, cart, checkout, collections, and search are powered by Shopify."
+      }
+    ]
+  }
+]

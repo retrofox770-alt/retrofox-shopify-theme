@@ -1,0 +1,46 @@
+<section class="rf-section rf-template">
+  <div class="rf-section-head">
+    <p class="rf-kicker">Your cart</p>
+    <h1>Ready when you are.</h1>
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="rf-cart">
+      {% for item in cart.items %}
+        <div class="rf-cart-item">
+          <a href="{{ item.url }}">
+            {% if item.image %}
+              {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy' }}
+            {% endif %}
+          </a>
+          <div>
+            <a class="rf-product-title" href="{{ item.url }}">{{ item.product.title }}</a>
+            <p>{{ item.variant.title }}</p>
+            <label for="updates_{{ item.key }}">Qty</label>
+            <input id="updates_{{ item.key }}" name="updates[]" type="number" min="0" value="{{ item.quantity }}">
+          </div>
+          <strong>{{ item.final_line_price | money }}</strong>
+        </div>
+      {% endfor %}
+
+      <div class="rf-cart-summary">
+        <p class="rf-checkout-note">Secure checkout continues on Shopify's protected payment page.</p>
+        <p>Subtotal <strong>{{ cart.total_price | money }}</strong></p>
+        <button class="rf-button rf-button-secondary" type="submit" name="update">Update cart</button>
+        <button class="rf-button rf-button-primary" type="submit" name="checkout">Checkout</button>
+      </div>
+    </form>
+  {% else %}
+    <div class="rf-empty">
+      <p>Your cart is empty.</p>
+      <a class="rf-button rf-button-primary" href="{{ routes.all_products_collection_url }}">Start shopping</a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": []
+}
+{% endschema %}

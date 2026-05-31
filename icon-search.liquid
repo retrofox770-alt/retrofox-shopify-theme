@@ -1,0 +1,48 @@
+<section class="rf-section rf-search-page">
+  <div class="rf-search-hero">
+    <p class="rf-kicker">Search RetroFox</p>
+    <h1>Find the piece that fits the mood.</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="rf-search-form">
+      <label class="rf-visually-hidden" for="SearchInput">Search</label>
+      <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search tees, hoodies, caps, accessories...">
+      <button class="rf-button rf-button-primary" type="submit">Search</button>
+    </form>
+  </div>
+
+  {% if search.performed %}
+    <div class="rf-section-head rf-search-heading">
+      <div>
+        <p class="rf-kicker">{{ search.results_count }} results</p>
+        <h2>Results for "{{ search.terms | escape }}"</h2>
+      </div>
+    </div>
+
+    {% paginate search.results by 24 %}
+      <div class="rf-product-grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item %}
+          {% endif %}
+        {% else %}
+          <div class="rf-empty">
+            <p>No matching products found.</p>
+            <a class="rf-button rf-button-primary" href="{{ routes.all_products_collection_url }}">Shop all</a>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="rf-pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Main search",
+  "settings": []
+}
+{% endschema %}

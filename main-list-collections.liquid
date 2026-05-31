@@ -1,0 +1,38 @@
+<footer class="rf-footer">
+  <div>
+    <a class="rf-brand rf-footer-brand" href="{{ routes.root_url }}">
+      <span class="rf-brand-mark">RF</span>
+      <span>{{ shop.name | default: 'RetroFox Apparel' }}</span>
+    </a>
+    <p>Retro-inspired clothing and accessories for people who dress like the playlist still matters.</p>
+  </div>
+
+  <div class="rf-footer-links">
+    <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+    <a href="{{ routes.cart_url }}">Cart</a>
+    <a href="/policies/privacy-policy">Privacy</a>
+    <a href="/policies/refund-policy">Refunds</a>
+  </div>
+
+  <div class="rf-newsletter">
+    <p>Get first access to new drops.</p>
+    {% form 'customer', class: 'rf-newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="rf-visually-hidden" for="NewsletterEmail">Email</label>
+      <input id="NewsletterEmail" type="email" name="contact[email]" placeholder="Email address" required>
+      <button type="submit">Join</button>
+    {% endform %}
+  </div>
+
+  <div class="rf-footer-bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span>Designed for Shopify by LibertyStack</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

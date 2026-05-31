@@ -1,0 +1,25 @@
+<section class="rf-props">
+  <div class="rf-prop">
+    <span>01</span>
+    <h2>Graphic-led pieces</h2>
+    <p>Fox-orange palettes, vintage outdoor energy, and designs that stand out without shouting.</p>
+  </div>
+  <div class="rf-prop">
+    <span>02</span>
+    <h2>Everyday comfort</h2>
+    <p>Tees, hoodies, shorts, pillows, bags, and accessories built for casual, repeat wear.</p>
+  </div>
+  <div class="rf-prop">
+    <span>03</span>
+    <h2>Easy gifting</h2>
+    <p>Retro accessories and apparel with a boutique feel, made for shoppers who want something memorable.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value props",
+  "settings": [],
+  "presets": [{ "name": "Value props" }]
+}
+{% endschema %}

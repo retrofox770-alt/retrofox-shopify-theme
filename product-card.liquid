@@ -1,0 +1,28 @@
+<section class="rf-editorial">
+  <div class="rf-editorial-media">
+    <img src="{{ 'retrofox-flatlay.png' | asset_url }}" alt="RetroFox Apparel graphic tees, hoodie, cap, tote, and accessories">
+  </div>
+  <div class="rf-editorial-copy">
+    <p class="rf-kicker">The RetroFox mood</p>
+    <h2>Built around warm color, vintage attitude, and easy styling.</h2>
+    <p>Pair a graphic tee with denim, add a cap or tote, and keep the palette grounded in rust, cream, washed black, and autumn tones. The result is nostalgic without feeling costume-like.</p>
+    <a class="rf-button rf-button-primary" href="{{ routes.all_products_collection_url }}">Shop the look</a>
+  </div>
+</section>
+
+<section class="rf-lookbook">
+  <img src="{{ 'retrofox-lookbook.png' | asset_url }}" alt="RetroFox Apparel hoodie, tees, cap, and tote arranged on a warm studio surface">
+  <div>
+    <p class="rf-kicker">Style note</p>
+    <h2>From weekend errands to late-night plans.</h2>
+    <p>RetroFox pieces are made to mix: soft basics, expressive graphics, and accessories that pull the outfit together.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RetroFox editorial",
+  "settings": [],
+  "presets": [{ "name": "RetroFox editorial" }]
+}
+{% endschema %}

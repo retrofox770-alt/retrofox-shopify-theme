@@ -1,0 +1,32 @@
+<section class="rf-section rf-template">
+  <div class="rf-section-head">
+    <p class="rf-kicker">Collection</p>
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="rf-rte">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+
+  {% paginate collection.products by 24 %}
+    <div class="rf-product-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p>No products in this collection yet.</p>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <nav class="rf-pagination" aria-label="Pagination">
+        {{ paginate | default_pagination }}
+      </nav>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": []
+}
+{% endschema %}

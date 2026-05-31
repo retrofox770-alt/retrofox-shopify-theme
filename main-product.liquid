@@ -1,0 +1,79 @@
+<header class="rf-header" data-header>
+  <div class="rf-announcement">
+    <span>Retro drops, everyday comfort, statement accessories</span>
+    <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+  </div>
+
+  <div class="rf-nav">
+    <a class="rf-brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+      <span class="rf-brand-mark">RF</span>
+      <span>{{ shop.name | default: 'RetroFox Apparel' }}</span>
+    </a>
+
+    <nav class="rf-menu" aria-label="Main navigation">
+      {% if section.settings.menu != blank %}
+        {% assign has_collections_link = false %}
+        {% for link in section.settings.menu.links %}
+          {% if link.url contains '/collections' %}
+            {% assign has_collections_link = true %}
+          {% endif %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+        {% unless has_collections_link %}
+          <a href="/collections">Collections</a>
+        {% endunless %}
+      {% else %}
+        <a href="{{ routes.root_url }}">Home</a>
+        <a href="{{ routes.all_products_collection_url }}">Shop</a>
+        <a href="/collections">Collections</a>
+        <a href="/pages/contact">Contact</a>
+      {% endif %}
+    </nav>
+
+    <div class="rf-actions">
+      <a class="rf-icon-link" href="{{ routes.search_url }}" aria-label="Search">
+        {% render 'icon-search' %}
+      </a>
+      <a class="rf-icon-link" href="{{ routes.cart_url }}" aria-label="Cart">
+        {% render 'icon-bag' %}
+        <span class="rf-cart-count">{{ cart.item_count }}</span>
+      </a>
+      <button class="rf-menu-toggle" type="button" aria-label="Open menu" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="rf-mobile-menu" aria-label="Mobile navigation" data-mobile-menu>
+    {% if section.settings.menu != blank %}
+      {% assign has_mobile_collections_link = false %}
+      {% for link in section.settings.menu.links %}
+        {% if link.url contains '/collections' %}
+          {% assign has_mobile_collections_link = true %}
+        {% endif %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+      {% unless has_mobile_collections_link %}
+        <a href="/collections">Collections</a>
+      {% endunless %}
+    {% else %}
+      <a href="{{ routes.root_url }}">Home</a>
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <a href="/collections">Collections</a>
+      <a href="/pages/contact">Contact</a>
+    {% endif %}
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    }
+  ]
+}
+{% endschema %}

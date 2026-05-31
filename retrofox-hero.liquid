@@ -1,0 +1,42 @@
+<section class="rf-section rf-template">
+  <div class="rf-section-head">
+    <div>
+      <p class="rf-kicker">Collections</p>
+      <h1>Shop by category.</h1>
+    </div>
+    <a href="{{ routes.all_products_collection_url }}">Shop all products</a>
+  </div>
+
+  <div class="rf-collection-grid">
+    {% for collection in collections %}
+      {% unless collection.handle == 'frontpage' %}
+        <a class="rf-collection-card" href="{{ collection.url }}">
+          <div class="rf-collection-media">
+            {% if collection.image %}
+              {{ collection.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+            {% elsif collection.products.first.featured_image %}
+              {{ collection.products.first.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+            {% else %}
+              <span>{{ collection.title | slice: 0, 2 }}</span>
+            {% endif %}
+          </div>
+          <div class="rf-collection-info">
+            <p>{{ collection.products_count }} products</p>
+            <h2>{{ collection.title }}</h2>
+            {% if collection.description != blank %}
+              <div class="rf-rte">{{ collection.description | strip_html | truncate: 120 }}</div>
+            {% endif %}
+            <span>Explore collection</span>
+          </div>
+        </a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collections list",
+  "settings": []
+}
+{% endschema %}

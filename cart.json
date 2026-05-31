@@ -1,0 +1,29 @@
+<section class="rf-hero">
+  <img class="rf-hero-image" src="{{ 'retrofox-hero.png' | asset_url }}" alt="RetroFox Apparel clothing and accessories flatlay">
+  <div class="rf-hero-overlay"></div>
+  <div class="rf-hero-inner">
+    <p class="rf-kicker">{{ section.settings.kicker }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.copy }}</p>
+    <div class="rf-hero-actions">
+      <a class="rf-button rf-button-primary" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}</a>
+      <a class="rf-button rf-button-secondary" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RetroFox hero",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Retro-inspired apparel" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wear the throwback. Keep the edge." },
+    { "type": "textarea", "id": "copy", "label": "Copy", "default": "RetroFox Apparel brings vintage color, everyday comfort, and bold graphic energy to clothing and accessories made for the daily rotation." },
+    { "type": "url", "id": "primary_link", "label": "Primary link", "default": "/collections/all" },
+    { "type": "text", "id": "primary_label", "label": "Primary label", "default": "Shop the drop" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link", "default": "/collections/all" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary label", "default": "Explore accessories" }
+  ],
+  "presets": [{ "name": "RetroFox hero" }]
+}
+{% endschema %}

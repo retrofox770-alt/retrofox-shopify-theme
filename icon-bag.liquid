@@ -1,0 +1,70 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+<section class="rf-product-page">
+  <div class="rf-product-gallery">
+    {% for media in product.media %}
+      {% if media.media_type == 'image' %}
+        {% if forloop.first %}
+          {{ media | image_url: width: 1400 | image_tag: loading: 'eager', class: 'rf-product-page-image' }}
+        {% else %}
+          {{ media | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'rf-product-page-image' }}
+        {% endif %}
+      {% endif %}
+    {% else %}
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 1400 | image_tag: loading: 'eager', class: 'rf-product-page-image' }}
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="rf-product-detail">
+    <p class="rf-kicker">{{ product.vendor | default: 'RetroFox Apparel' }}</p>
+    <h1>{{ product.title }}</h1>
+    <div class="rf-price rf-product-price">
+      {% if product.compare_at_price > product.price %}
+        <span>{{ product.price | money }}</span>
+        <s>{{ product.compare_at_price | money }}</s>
+      {% else %}
+        <span>{{ product.price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% form 'product', product, class: 'rf-product-form' %}
+      {% unless product.has_only_default_variant %}
+        <label for="ProductSelect-{{ section.id }}">Choose option</label>
+        <select id="ProductSelect-{{ section.id }}" name="id">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+              {{ variant.title }} - {{ variant.price | money }}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% endunless %}
+
+      <label for="Quantity-{{ section.id }}">Quantity</label>
+      <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1">
+
+      <button class="rf-button rf-button-primary rf-atc" type="submit" {% unless current_variant.available %}disabled{% endunless %}>
+        {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+      </button>
+    {% endform %}
+
+    <div class="rf-product-meta">
+      <div><strong>Retro feel</strong><span>Warm graphics and everyday styling.</span></div>
+      <div><strong>Secure checkout</strong><span>Powered by Shopify.</span></div>
+      <div><strong>Easy browsing</strong><span>Products, variants, and cart stay native to Shopify.</span></div>
+    </div>
+
+    {% if product.description != blank %}
+      <div class="rf-rte rf-product-description">{{ product.description }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+<section class="rf-section rf-collection-feature">
+  <div class="rf-section-head">
+    <div>
+      <p class="rf-kicker">{{ section.settings.kicker }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <a href="/collections">View collections</a>
+  </div>
+
+  <div class="rf-collection-grid">
+    {% for collection in collections limit: section.settings.limit %}
+      {% unless collection.handle == 'frontpage' %}
+        <a class="rf-collection-card" href="{{ collection.url }}">
+          <div class="rf-collection-media">
+            {% if collection.image %}
+              {{ collection.image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+            {% elsif collection.products.first.featured_image %}
+              {{ collection.products.first.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+            {% else %}
+              <span>{{ collection.title | slice: 0, 2 }}</span>
+            {% endif %}
+          </div>
+          <div class="rf-collection-info">
+            <p>{{ collection.products_count }} products</p>
+            <h3>{{ collection.title }}</h3>
+            <span>Shop category</span>
+          </div>
+        </a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop by category" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your RetroFox lane." },
+    { "type": "range", "id": "limit", "label": "Collections", "min": 3, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "Collection list" }]
+}
+{% endschema %}

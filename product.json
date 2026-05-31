@@ -1,0 +1,35 @@
+{% assign first_variant = product.selected_or_first_available_variant %}
+<article class="rf-product-card">
+  <a class="rf-product-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', class: 'rf-product-image' }}
+    {% else %}
+      <div class="rf-product-placeholder">{{ product.title | slice: 0, 2 }}</div>
+    {% endif %}
+    {% if product.compare_at_price > product.price %}
+      <span class="rf-badge">Sale</span>
+    {% elsif product.available == false %}
+      <span class="rf-badge">Sold out</span>
+    {% endif %}
+  </a>
+  <div class="rf-product-info">
+    <a href="{{ product.url }}" class="rf-product-title">{{ product.title }}</a>
+    <div class="rf-price">
+      {% if product.compare_at_price > product.price %}
+        <span>{{ product.price | money }}</span>
+        <s>{{ product.compare_at_price | money }}</s>
+      {% else %}
+        <span>{{ product.price | money }}</span>
+      {% endif %}
+    </div>
+    {% if first_variant.available %}
+      {% form 'product', product, class: 'rf-card-form' %}
+        <input type="hidden" name="id" value="{{ first_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit">Add to cart</button>
+      {% endform %}
+    {% else %}
+      <button class="rf-soldout" disabled>Sold out</button>
+    {% endif %}
+  </div>
+</article>

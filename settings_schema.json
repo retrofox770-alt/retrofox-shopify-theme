@@ -1,0 +1,49 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-mobile-menu]");
+  const cartCount = document.querySelector(".rf-cart-count");
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(menu.classList.contains("is-open")));
+    });
+  }
+
+  document.querySelectorAll(".rf-card-form").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button");
+      const original = button ? button.textContent : "";
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Adding...";
+      }
+
+      try {
+        const response = await fetch("/cart/add.js", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form)
+        });
+
+        if (!response.ok) throw new Error("Cart add failed");
+
+        const cart = await fetch("/cart.js", { headers: { Accept: "application/json" } }).then((res) => res.json());
+        if (cartCount) cartCount.textContent = cart.item_count;
+
+        if (button) button.textContent = "Added";
+        setTimeout(() => {
+          if (button) button.textContent = original;
+        }, 1600);
+      } catch (error) {
+        if (button) button.textContent = "Try again";
+      } finally {
+        setTimeout(() => {
+          if (button) button.disabled = false;
+        }, 500);
+      }
+    });
+  });
+});
